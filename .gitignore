@@ -1,0 +1,32 @@
+# --- Secrets & local config ---
+# Never commit real secrets. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- n8n local runtime data ---
+.n8n/
+n8n-data/
+*.sqlite
+*.sqlite3
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*~
+
+# --- Logs & temp ---
+*.log
+tmp/
+.tmp/

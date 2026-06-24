@@ -1,0 +1,89 @@
+{
+  "name": "[Client/System] | [Event] → [Result] | building",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "REPLACE-WITH-UNIQUE-PATH",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-01-webhook",
+      "name": "01 | Receive Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "REPLACE-WITH-UNIQUE-PATH"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-1",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.message }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-02-build-payload",
+      "name": "02 | Build Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/REPLACE-WITH-TARGET",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-03-perform-action",
+      "name": "03 | Perform Action",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "notes": "Replace URL with your target. Reference any credential by NAME via the n8n credential store — never inline a secret here."
+    }
+  ],
+  "connections": {
+    "01 | Receive Webhook": {
+      "main": [
+        [
+          {
+            "node": "02 | Build Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 | Build Payload": {
+      "main": [
+        [
+          {
+            "node": "03 | Perform Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

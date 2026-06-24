@@ -1,0 +1,7 @@
+{
+  "body": {
+    "name": "Jane Sample",
+    "email": "jane@example.com",
+    "message": "Hello from a test payload — this is fake data, safe to commit."
+  }
+}
